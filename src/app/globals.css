@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  --color-line: #06c755;
+  --color-line-dark: #05a847;
+  --color-line-soft: #e8f9ef;
+  --color-talk: #8cabd8;
+  --font-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "BIZ UDPGothic", "Yu Gothic UI",
+    "Yu Gothic", Meiryo, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: #f4f6f8;
+  color: #0f172a;
+  font-feature-settings: "palt" 1;
+  letter-spacing: 0.01em;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes stamp-press {
+  0% { transform: scale(2.4) rotate(-25deg); opacity: 0; }
+  55% { transform: scale(0.88) rotate(-8deg); opacity: 1; }
+  75% { transform: scale(1.08) rotate(-12deg); }
+  100% { transform: scale(1) rotate(-12deg); opacity: 1; }
+}
+@keyframes ripple {
+  from { transform: scale(0.6); opacity: 0.55; }
+  to { transform: scale(1.9); opacity: 0; }
+}
+@keyframes confetti {
+  0% { transform: translateY(-10px) rotate(0); opacity: 1; }
+  100% { transform: translateY(220px) rotate(540deg); opacity: 0; }
+}
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.fade-in { animation: fade-in 0.18s ease-out both; }
+.pop-in { animation: pop-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.toast-in { animation: toast-in 0.25s ease-out both; }
+.slide-up { animation: slide-up 0.3s ease-out both; }
+.stamp-press { animation: stamp-press 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+.ripple { animation: ripple 0.8s ease-out both; }
+.confetti { animation: confetti 1.6s ease-in forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in, .pop-in, .toast-in, .slide-up, .stamp-press, .ripple, .confetti { animation: none; }
+}
